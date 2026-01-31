@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>员工查询 - 工资条查询</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>员工工资查询</h1>
+      <p>选择账号即可查询工资条并查看年度累计统计。</p>
+      <nav>
+        <a href="index.html">返回首页</a>
+        <a href="admin.html">管理员入口</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>账号选择</h2>
+        <div class="grid-2">
+          <label>
+            我的账号
+            <select id="query-user"></select>
+          </label>
+          <div class="footer-actions">
+            <button id="query-button" type="button">查询工资条</button>
+          </div>
+        </div>
+        <p id="result-notice" class="notice">请选择账号后查询。</p>
+      </section>
+
+      <section class="card">
+        <h2>工资条列表</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>月份</th>
+              <th>金额</th>
+              <th>文件名</th>
+              <th>下载</th>
+              <th>上传日期</th>
+            </tr>
+          </thead>
+          <tbody id="payslip-results"></tbody>
+        </table>
+      </section>
+
+      <section class="card">
+        <h2>年度累计统计</h2>
+        <div id="summary" class="summary-grid"></div>
+      </section>
+    </main>
+    <script src="storage.js"></script>
+    <script src="user.js"></script>
+  </body>
+</html>
