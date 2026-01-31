@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>管理员 - 工资条管理</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>管理员控制台</h1>
+      <p>管理员可以维护员工账号并上传工资条文件。</p>
+      <nav>
+        <a href="index.html">返回首页</a>
+        <a href="user.html">员工查询入口</a>
+      </nav>
+    </header>
+    <main>
+      <section class="card">
+        <h2>提示信息</h2>
+        <p id="notice" class="notice">欢迎使用管理员控制台。</p>
+      </section>
+
+      <section class="card">
+        <h2>员工账号管理</h2>
+        <form id="user-form" class="grid-2">
+          <label>
+            员工编号
+            <input id="user-id" type="text" placeholder="例如：E1024" />
+          </label>
+          <label>
+            员工姓名
+            <input id="user-name" type="text" placeholder="例如：张三" />
+          </label>
+          <div class="footer-actions">
+            <button type="submit">新增员工</button>
+          </div>
+        </form>
+        <div id="user-list" class="grid-2" style="margin-top: 16px;"></div>
+      </section>
+
+      <section class="card">
+        <h2>上传工资条</h2>
+        <form id="payslip-form" class="grid-2">
+          <label>
+            选择员工
+            <select id="payslip-user"></select>
+          </label>
+          <label>
+            年份
+            <input id="payslip-year" type="number" min="2000" max="2100" placeholder="2024" />
+          </label>
+          <label>
+            月份
+            <input id="payslip-month" type="number" min="1" max="12" placeholder="1" />
+          </label>
+          <label>
+            工资金额（税前）
+            <input id="payslip-amount" type="number" min="0" step="0.01" placeholder="12000" />
+          </label>
+          <label>
+            工资条文件
+            <input id="payslip-file" type="file" />
+          </label>
+          <div class="footer-actions">
+            <button type="submit">上传工资条</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <h2>工资条记录</h2>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>姓名</th>
+              <th>工号</th>
+              <th>月份</th>
+              <th>金额</th>
+              <th>文件</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody id="payslip-list"></tbody>
+        </table>
+      </section>
+    </main>
+    <script src="storage.js"></script>
+    <script src="admin.js"></script>
+  </body>
+</html>
